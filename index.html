@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Un pagne de vœux pour 2027</title>
+<meta name="description" content="Tisse un pagne de vœux au nom de tes proches et envoie-le sur WhatsApp.">
+<meta name="theme-color" content="#1B2559">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Un pagne de vœux pour 2027">
+<meta property="og:description" content="Ouvre-le : il se tisse sous tes yeux.">
+<meta property="og:url" content="https://jediwk.github.io/voeux-2027/">
+<meta property="og:image" content="https://jediwk.github.io/voeux-2027/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%231B2559' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23F2B705' d='M3 1h2v2h2v2H5v2H3V5H1V3h2z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{--fond:#1B2559;--coton:#F5F3EE;--fil:#F2B705}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.0625rem;line-height:1.5;background:var(--fond);color:var(--coton);transition:background .5s}
+.scene{position:relative;width:100%;max-width:520px;margin:0 auto}
+#toile{display:block;width:100%;aspect-ratio:39/47;touch-action:pan-y;cursor:grab}
+.voile{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:1.5rem;padding:1.5rem;background:var(--fond)}
+.voile p{font-size:clamp(2rem,9vw,2.75rem);font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}
+.voeu{max-width:520px;margin:0 auto;padding:1.5rem 1.5rem 2.5rem}
+.voeu h1{font-size:clamp(2rem,9vw,2.75rem);font-weight:800;line-height:1.05;letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}
+#message{margin-top:.9rem;font-size:1.25rem;line-height:1.4;overflow-wrap:anywhere}
+#signature{margin-top:.75rem;font-weight:600;overflow-wrap:anywhere}
+#compte{margin-top:1.25rem;font-variant-numeric:tabular-nums}
+button{font:inherit;font-weight:600;min-height:52px;padding:.7rem 1.4rem;border:0;border-radius:4px;cursor:pointer;background:var(--fil);color:#17130a}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--fil);outline-offset:3px}
+#tisser{margin-top:1.5rem}
+.atelier{background:var(--coton);color:#1c1b19}
+.atelier form{max-width:520px;margin:0 auto;padding:2.25rem 1.5rem 2.5rem;display:grid;gap:1.25rem}
+.atelier h2{font-size:1.6rem;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+.atelier h2+p{margin-top:.4rem}
+label,legend{display:block;font-weight:600;margin-bottom:.35rem;padding:0}
+input[type=text],textarea{width:100%;font:inherit;padding:.75rem .85rem;border:2px solid #1c1b19;border-radius:4px;background:#fff;color:inherit}
+textarea{min-height:6rem;resize:vertical;margin-top:.75rem}
+.atelier :focus-visible{outline-color:var(--fond)}
+fieldset{border:0;padding:0;min-width:0}
+.choix{display:flex;flex-wrap:wrap;gap:.5rem}
+.choix label{margin:0;position:relative}
+.choix input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.choix span{display:block;padding:.6rem .95rem;border:2px solid #1c1b19;border-radius:4px;font-weight:600}
+.choix input:checked+span{background:var(--fond);border-color:var(--fond);color:var(--coton)}
+.choix input:focus-visible+span{outline:3px solid var(--fond);outline-offset:3px}
+.actions{display:grid;gap:.75rem}
+.actions .wa{background:var(--fond);color:var(--coton)}
+.actions .img{background:none;border:2px solid #1c1b19;color:inherit}
+#etat{min-height:1.5em}
+footer{max-width:520px;margin:0 auto;padding:1.5rem;padding-bottom:calc(1.5rem + env(safe-area-inset-bottom))}
+@media(min-width:960px){
+ body{min-height:100vh}
+ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh}
+ .gauche{padding:2rem 0}.scene{max-width:440px}.voeu{max-width:440px;padding-inline:0}
+ .atelier{display:flex;align-items:center}.atelier form{width:100%}
+ main.seul{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<main id="page">
+  <div class="gauche">
+    <div class="scene">
+      <canvas id="toile" role="img" aria-label="Pagne tissé portant le nombre 2027"></canvas>
+      <div class="voile" id="voile" hidden>
+        <p id="annonce"></p>
+        <button id="ouvrir" type="button">Déplier le pagne</button>
+      </div>
+    </div>
+    <section class="voeu" id="voeu">
+      <h1 id="titre"></h1>
+      <p id="message"></p>
+      <p id="signature"></p>
+      <p id="compte"></p>
+      <button id="tisser" type="button" hidden>Tisser le mien</button>
+    </section>
+  </div>
+  <section class="atelier" id="atelier">
+    <form id="form">
+      <div>
+        <h2>Tisse un pagne pour quelqu’un</h2>
+        <p>Le motif change avec les prénoms.</p>
+      </div>
+      <div><label for="de">Ton prénom</label><input type="text" id="de" maxlength="30" autocomplete="given-name" required></div>
+      <div><label for="a">Pour qui ?</label><input type="text" id="a" maxlength="30" autocomplete="off" placeholder="Laisse vide pour tout le monde"></div>
+      <fieldset>
+        <legend>Ton vœu</legend>
+        <div class="choix" id="choix"></div>
+        <textarea id="libre" maxlength="160" aria-label="Ton message" placeholder="Écris ton message" hidden></textarea>
+      </fieldset>
+      <div class="actions">
+        <button class="wa" type="submit">Envoyer sur WhatsApp</button>
+        <button class="img" type="button" id="image">Image pour mon statut</button>
+        <p id="etat" role="status"></p>
+      </div>
+    </form>
+  </section>
+</main>
+<footer>Tissé à Ouagadougou par KABORE Digital Studio</footer>
+
+<script>
+/* ---- À personnaliser ---- */
+const VOEUX = [
+  ["Ami", "Que 2027 t’apporte la santé, la paix et de bonnes nouvelles à chaque saison."],
+  ["Famille", "Que 2027 garde notre famille unie, la maison pleine et la table ouverte."],
+  ["Foi", "Que Dieu te garde et fasse prospérer l’ouvrage de tes mains en 2027."],
+  ["Client", "Merci pour votre confiance en 2026. Que 2027 fasse avancer tous vos projets."],
+  ["Écrire le mien", null]
+];
+const SIGNATURE = "KABORE Digital Studio";
+const MINUIT = new Date(2027, 0, 1).getTime();
+/* ------------------------- */
+
+const $ = id => document.getElementById(id);
+const COLS = 39, ROWS = 47, COTON = "#F5F3EE";
+const PALETTES = [
+  ["#1B2559","#F2B705","#2E9B62","#E0364C"],
+  ["#0F3D33","#F4C430","#EE6A3C","#8FC1E3"],
+  ["#3B1446","#FF9F1C","#2EC4B6","#F0386B"],
+  ["#1A1A1C","#F7C600","#E2331F","#27A353"],
+  ["#0A3A99","#FFD23F","#FF7466","#9BE0C8"],
+  ["#5E0F24","#F6B73C","#45AFA8","#F28BAA"]
+];
+const CHIFFRES = {
+  2:["0111110","1111111","1100011","0000011","0000111","0001110","0011100","0111000","1110000","1111111","1111111"],
+  0:["0111110","1111111","1100011","1100011","1100011","1100011","1100011","1100011","1100011","1111111","0111110"],
+  7:["1111111","1111111","0000011","0000111","0000110","0001110","0001100","0011100","0011000","0111000","0111000"]
+};
+const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function hasard(texte){
+  let h = 2166136261;
+  for (const c of texte) h = Math.imul(h ^ c.codePointAt(0), 16777619);
+  return () => { h |= 0; h = h + 0x6D2B79F5 | 0; let t = Math.imul(h ^ h >>> 15, 1 | h);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+
+function dessin(de, a){
+  const cle = (de + "|" + a).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+  const r = hasard(cle === "|" ? "ouagadougou" : cle), n = k => Math.floor(r() * k);
+  const [fond, x1, x2, x3] = cle === "|" ? PALETTES[0] : PALETTES[n(PALETTES.length)];
+  const c = [x1, x2, x3], tour = n(3), A = c[tour], B = c[(tour + 1) % 3], C = c[(tour + 2) % 3];
+  const type = n(5), pas = [8, 10, 12][n(3)], lisiere = 1 + n(3);
+  const bandes = [A, fond, [COTON, B][n(2)], fond];
+  const motif = (u, l) => {
+    const t = u % pas, tri = Math.min(t, pas - t), v = Math.abs(l - 4), s = tri + v;
+    if (type === 0) return s <= 1 ? COTON : s <= 3 ? B : s === 5 ? A : fond;
+    if (type === 1) return [A, fond, COTON, C, fond][(tri + l) % 5];
+    if (type === 2) return (Math.floor((u + 1) / 3) + Math.floor(l / 3)) % 2 ? (l > 2 && l < 6 ? C : B) : (tri < 2 && v < 2 ? COTON : fond);
+    if (type === 3) return tri === v ? COTON : tri < v ? A : v === 0 ? C : fond;
+    return s === 4 ? A : tri === 0 || v === 0 ? COTON : s < 4 ? C : (s % 2 ? B : fond);
+  };
+  const couleur = (x, y) => {
+    const u = Math.abs(x - 19);
+    if (y >= 15 && y <= 31) {
+      if (y === 15 || y === 31) return A;
+      const l = y - 18, k = x - 3, d = Math.floor(k / 9), p = k % 9;
+      if (l >= 0 && l < 11 && k >= 0 && d < 4 && p < 7 && CHIFFRES["2027"[d]][l][p] === "1") return COTON;
+      return u > 19 - lisiere ? B : fond;
+    }
+    const m = Math.min(y, 46 - y);
+    if (m < 3) return bandes[m];
+    if (m === 3) return fond;
+    if (m < 13) return motif(u, m - 4);
+    return m === 13 ? fond : C;
+  };
+  return { fond, fil: A, couleurs: [COTON, A, B, C], couleur };
+}
+
+function peindre(d, s){
+  const k = document.createElement("canvas"); k.width = COLS * s; k.height = ROWS * s;
+  const g = k.getContext("2d"), e = Math.max(1, Math.round(s * .1));
+  g.fillStyle = d.fond; g.fillRect(0, 0, k.width, k.height);
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+    const X = x * s, Y = y * s;
+    g.fillStyle = d.couleur(x, y); g.fillRect(X, Y, s, s);
+    if ((x + y) % 2) {          // fil de trame, horizontal
+      g.fillStyle = "rgba(255,255,255,.13)"; g.fillRect(X, Y + e, s, Math.ceil(s * .3));
+      g.fillStyle = "rgba(0,0,0,.26)"; g.fillRect(X, Y + s - e, s, e);
+    } else {                    // fil de chaîne, vertical
+      g.fillStyle = "rgba(0,0,0,.12)"; g.fillRect(X, Y, s, s);
+      g.fillStyle = "rgba(0,0,0,.24)"; g.fillRect(X, Y, e, s); g.fillRect(X + s - e, Y, e, s);
+    }
+  }
+  return k;
+}
+
+/* ---- Animation ---- */
+const toile = $("toile"), g = toile.getContext("2d");
+let S = 10, plan, tissu, debut = 0, tisse = false, eclate = true, ondes = [], brins = [], boucle = 0;
+const DUREE = 3200;
+
+function preparer(de, a){
+  plan = dessin(de, a);
+  S = Math.max(8, Math.round(toile.clientWidth * Math.min(devicePixelRatio || 1, 2) / COLS));
+  toile.width = COLS * S; toile.height = ROWS * S;
+  tissu = peindre(plan, S);
+  const st = document.documentElement.style;
+  st.setProperty("--fond", plan.fond); st.setProperty("--fil", plan.fil);
+  document.querySelector("meta[name=theme-color]").content = plan.fond;
+}
+function lancer(){ if (!boucle) boucle = requestAnimationFrame(image); }
+function tisserToile(){ if (calme) { tisse = true; } else { tisse = false; eclate = false; debut = performance.now(); } lancer(); }
+function gerbe(x, y, n){
+  if (calme) return;
+  for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, v = (.3 + Math.random()) * S * .9;
+    brins.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - S * .5, r: a, w: (Math.random() - .5) * .3, vie: 1, c: plan.couleurs[i % 4] }); }
+}
+function image(t){
+  boucle = 0;
+  const W = toile.width, H = toile.height;
+  g.fillStyle = plan.fond; g.fillRect(0, 0, W, H);
+  if (!tisse) {
+    const p = Math.max(0, Math.min(1, (t - debut) / DUREE)) * ROWS, l = Math.floor(p), f = p - l;
+    g.fillStyle = "rgba(255,255,255,.14)";
+    for (let x = 0; x < COLS; x++) g.fillRect(x * S + S * .4, 0, Math.max(1, S * .12), H);
+    if (l) g.drawImage(tissu, 0, 0, W, l * S, 0, 0, W, l * S);
+    if (l < ROWS) {
+      const w = Math.max(1, f * W), sx = l % 2 ? W - w : 0;
+      g.drawImage(tissu, sx, l * S, w, S, sx, l * S, w, S);
+      const nx = l % 2 ? W - w : w;            // la navette
+      g.fillStyle = COTON; g.beginPath(); g.ellipse(nx, l * S + S / 2, S * 2.4, S * .7, 0, 0, 7); g.fill();
+      g.fillStyle = plan.fil; g.fillRect(nx - S, l * S + S * .3, S * 2, S * .4);
+    } else tisse = true;
+  } else {
+    if (!eclate) { eclate = true; gerbe(W / 2, H / 2, 70); }
+    ondes = ondes.filter(o => t - o.t < 1400);
+    if (!ondes.length) g.drawImage(tissu, 0, 0);
+    else for (let y = 0; y < ROWS; y++) {
+      let dx = 0;
+      for (const o of ondes) { const q = (t - o.t) / 1000, d = Math.abs(y - o.y);
+        dx += Math.sin(q * 14 - d * .55) * Math.exp(-d * .13 - q * 2.6) * S * 1.5 * o.s; }
+      g.drawImage(tissu, 0, y * S, W, S, dx, y * S, W, S);
+    }
+  }
+  for (const b of brins) { b.x += b.vx; b.y += b.vy; b.vy += S * .035; b.vx *= .97; b.r += b.w; b.vie -= .012;
+    g.save(); g.globalAlpha = Math.max(0, b.vie); g.translate(b.x, b.y); g.rotate(b.r); g.fillStyle = b.c; g.fillRect(-S * .9, -S * .16, S * 1.8, S * .32); g.restore(); }
+  brins = brins.filter(b => b.vie > 0 && b.y < H + S * 3);
+  if (!tisse || !eclate || ondes.length || brins.length) lancer();
+}
+let dernier = 0;
+function toucher(e, fort){
+  if (!tisse || calme) return;
+  const t = performance.now(); if (!fort && t - dernier < 110) return; dernier = t;
+  const b = toile.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+  ondes.push({ t, y: y / b.height * ROWS, s: x < b.width / 2 ? 1 : -1 }); if (ondes.length > 6) ondes.shift();
+  if (fort) gerbe(x / b.width * toile.width, y / b.height * toile.height, 14);
+  lancer();
+}
+toile.addEventListener("pointerdown", e => toucher(e, true));
+toile.addEventListener("pointermove", e => toucher(e, false));
+
+/* ---- Carte ---- */
+const params = new URLSearchParams(location.hash.slice(1));
+const propre = (s, n) => (s || "").replace(/\s+/g, " ").trim().slice(0, n);
+const recu = { de: propre(params.get("de"), 30), a: propre(params.get("a"), 30), v: +params.get("v") || 0, m: propre(params.get("m"), 160) };
+let carte = { de: "", a: "", texte: VOEUX[0][1] };
+
+const titreDe = c => c.a ? `Bonne année, ${c.a} !` : "Bonne année 2027 !";
+function afficher(){
+  $("titre").textContent = titreDe(carte);
+  $("message").textContent = carte.texte;
+  $("signature").textContent = carte.de || SIGNATURE;
+}
+VOEUX.forEach(([nom], i) => {
+  const l = document.createElement("label"), o = document.createElement("input"), s = document.createElement("span");
+  o.type = "radio"; o.name = "v"; o.value = i; o.checked = !i; s.textContent = nom; l.append(o, s); $("choix").append(l);
+});
+const choix = () => +document.querySelector("input[name=v]:checked").value;
+let attente;
+function lire(){
+  const v = choix(), libre = VOEUX[v][1] === null;
+  $("libre").hidden = !libre;
+  const n = { de: propre($("de").value, 30), a: propre($("a").value, 30), texte: libre ? propre($("libre").value, 160) || "Écris ton message plus bas." : VOEUX[v][1] };
+  const change = n.de !== carte.de || n.a !== carte.a;
+  carte = n; afficher();
+  if (change) { clearTimeout(attente); attente = setTimeout(() => { preparer(carte.de, carte.a); tisse = true; eclate = true; ondes = [{ t: performance.now(), y: 23, s: 1 }]; lancer(); }, 200); }
+}
+$("form").addEventListener("input", lire);
+function valide(){
+  if (!propre($("de").value, 30)) { $("etat").textContent = "Ajoute ton prénom pour signer la carte."; $("de").focus(); return false; }
+  if (VOEUX[choix()][1] === null && !propre($("libre").value, 160)) { $("etat").textContent = "Écris ton message ou choisis un vœu."; $("libre").focus(); return false; }
+  $("etat").textContent = ""; return true;
+}
+function lien(){
+  const p = new URLSearchParams({ de: carte.de }); if (carte.a) p.set("a", carte.a);
+  const v = choix(); VOEUX[v][1] === null ? p.set("m", carte.texte) : p.set("v", v);
+  return location.href.split("#")[0] + "#" + p.toString().replace(/\+/g, "%20");
+}
+$("form").addEventListener("submit", e => {
+  e.preventDefault(); lire(); if (!valide()) return;
+  const t = `${carte.a ? carte.a + ", j’ai" : "J’ai"} tissé un pagne de vœux pour ${carte.a ? "toi" : "vous"}. Ouvre-le ici :\n${lien()}`.replace("Ouvre-le", carte.a ? "Ouvre-le" : "Ouvrez-le");
+  location.href = "https://wa.me/?text=" + encodeURIComponent(t);
+});
+
+function composer(){
+  const k = document.createElement("canvas"); k.width = 1080; k.height = 1920;
+  const c = k.getContext("2d"), d = dessin(carte.de, carte.a), F = '"Bricolage Grotesque",system-ui,sans-serif';
+  c.fillStyle = d.fond; c.fillRect(0, 0, 1080, 1920);
+  c.drawImage(peindre(d, 28), -6, 0);
+  const lignes = (t, max) => { const L = []; let l = "";
+    for (let m of t.split(" ")) {
+      while (c.measureText(m).width > max) { let i = m.length; while (c.measureText(m.slice(0, i)).width > max) i--; if (l) { L.push(l); l = ""; } L.push(m.slice(0, i)); m = m.slice(i); }
+      const e = l ? l + " " + m : m; if (c.measureText(e).width > max) { L.push(l); l = m; } else l = e; }
+    if (l) L.push(l); return L; };
+  let T = 84; do { c.font = `800 ${T}px ${F}`; T -= 4; } while (c.measureText(titreDe(carte)).width > 940 && T > 36);
+  c.fillStyle = COTON; c.fillText(titreDe(carte), 70, 1430);
+  c.font = `400 42px ${F}`; let y = 1502;
+  for (const l of lignes(carte.texte, 940).slice(0, 5)) { c.fillText(l, 70, y); y += 56; }
+  c.fillStyle = d.fil; c.font = `600 46px ${F}`; c.fillText(carte.de, 70, y + 18);
+  c.fillStyle = COTON; c.font = `400 28px ${F}`; c.fillText(SIGNATURE, 70, 1868);
+  return k;
+}
+$("image").addEventListener("click", async () => {
+  lire(); if (!valide()) return;
+  $("etat").textContent = "Préparation de l’image…";
+  const b = await new Promise(r => composer().toBlob(r, "image/jpeg", .92));
+  const f = new File([b], "voeux-2027.jpg", { type: "image/jpeg" });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [f] }) && matchMedia("(pointer:coarse)").matches) { await navigator.share({ files: [f] }); $("etat").textContent = ""; return; }
+  } catch (e) { if (e.name === "AbortError") { $("etat").textContent = ""; return; } }
+  const u = document.createElement("a"); u.href = URL.createObjectURL(b); u.download = f.name; u.click();
+  setTimeout(() => URL.revokeObjectURL(u.href), 5000);
+  $("etat").textContent = "Image enregistrée dans tes téléchargements.";
+});
+
+/* ---- Compte à rebours ---- */
+let avant = Date.now() < MINUIT;
+function compter(){
+  const r = MINUIT - Date.now();
+  if (r > 0) {
+    const s = Math.ceil(r / 1000), z = n => String(n).padStart(2, "0"), j = Math.floor(s / 86400);
+    const b = document.createElement("b"); b.textContent = (j ? j + " j " : "") + `${z(Math.floor(s / 3600) % 24)}:${z(Math.floor(s / 60) % 60)}:${z(s % 60)}`;
+    $("compte").replaceChildren("2027 commence dans ", b);
+    setTimeout(compter, r % 1000 + 20);
+  } else {
+    $("compte").textContent = avant ? "Il est minuit. 2027 est là !" : "";
+    if (avant && $("voile").hidden) tisserToile();
+  }
+}
+
+/* ---- Départ ---- */
+function depart(){
+  if (recu.de) {
+    carte = { de: recu.de, a: recu.a, texte: recu.m || (VOEUX[recu.v] && VOEUX[recu.v][1]) || VOEUX[0][1] };
+    $("annonce").textContent = recu.a ? `${recu.a}, ${recu.de} a tissé un pagne pour toi.` : `${recu.de} a tissé un pagne pour vous.`;
+    $("voile").hidden = false; $("voeu").hidden = true; $("atelier").hidden = true; $("tisser").hidden = false; $("page").classList.add("seul");
+  }
+  afficher(); preparer(carte.de, carte.a);
+  if (!recu.de) tisserToile();
+  compter();
+}
+$("ouvrir").addEventListener("click", () => { $("voile").hidden = true; $("voeu").hidden = false; tisserToile(); });
+$("tisser").addEventListener("click", () => {
+  $("tisser").hidden = true; $("atelier").hidden = false; $("page").classList.remove("seul");
+  $("a").value = recu.a ? recu.de : ""; $("de").value = recu.a; lire();
+  $("atelier").scrollIntoView({ behavior: calme ? "auto" : "smooth" });
+});
+addEventListener("hashchange", () => location.reload());
+let largeur = innerWidth;
+addEventListener("resize", () => { if (innerWidth === largeur) return; largeur = innerWidth; preparer(carte.de, carte.a); lancer(); });
+depart();
+</script>
+</body>
+</html>
