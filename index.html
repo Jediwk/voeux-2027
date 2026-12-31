@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Un pagne de vœux pour 2027</title>
-<meta name="description" content="Tisse un pagne de vœux au nom de tes proches et envoie-le sur WhatsApp.">
+<title>Une carte de vœux pour 2027</title>
+<meta name="description" content="Crée une carte de vœux au nom de tes proches et envoie-la sur WhatsApp.">
 <meta name="theme-color" content="#1B2559">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Un pagne de vœux pour 2027">
-<meta property="og:description" content="Ouvre-le : il se tisse sous tes yeux.">
+<meta property="og:title" content="Une carte de vœux pour 2027">
+<meta property="og:description" content="Ouvre-la, elle s’anime sous tes yeux.">
 <meta property="og:url" content="https://jediwk.github.io/voeux-2027/">
 <meta property="og:image" content="https://jediwk.github.io/voeux-2027/apercu.jpg">
 <meta property="og:image:width" content="1200">
@@ -17,6 +17,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%231B2559' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23F2B705' d='M3 1h2v2h2v2H5v2H3V5H1V3h2z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:ital,opsz,wght@1,28,700&family=Young+Serif&text=027&display=swap">
 <style>
 :root{--fond:#1B2559;--coton:#F5F3EE;--fil:#F2B705}
 *{box-sizing:border-box;margin:0}
@@ -26,6 +27,13 @@ body{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.0625rem;
 #toile{display:block;width:100%;aspect-ratio:39/47;touch-action:pan-y;cursor:grab}
 .voile{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:1.5rem;padding:1.5rem;background:var(--fond)}
 .voile p{font-size:clamp(2rem,9vw,2.75rem);font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}
+.modeles{border:0;max-width:520px;margin:1.25rem auto 0;padding:0 1.5rem;display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
+.modeles legend{padding:0;margin-bottom:.6rem}
+.modeles label{position:relative;margin:0;font-size:.875rem;font-weight:600;cursor:pointer}
+.modeles input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.modeles .vignette{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px;margin-bottom:.35rem;outline:1px solid rgba(255,255,255,.25)}
+.modeles input:checked~.vignette{outline:3px solid var(--coton);outline-offset:2px}
+.modeles input:focus-visible~.vignette{outline:3px solid var(--fil);outline-offset:4px}
 .voeu{max-width:520px;margin:0 auto;padding:1.5rem 1.5rem 2.5rem}
 .voeu h1{font-size:clamp(2rem,9vw,2.75rem);font-weight:800;line-height:1.05;letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}
 #message{margin-top:.9rem;font-size:1.25rem;line-height:1.4;overflow-wrap:anywhere}
@@ -58,7 +66,7 @@ footer{max-width:520px;margin:0 auto;padding:1.5rem;padding-bottom:calc(1.5rem +
 @media(min-width:960px){
  body{min-height:100vh}
  main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh}
- .gauche{padding:2rem 0}.scene{max-width:440px}.voeu{max-width:440px;padding-inline:0}
+ .gauche{padding:2rem 0}.scene,.modeles{max-width:440px}.modeles{padding-inline:0}.voeu{max-width:440px;padding-inline:0}
  .atelier{display:flex;align-items:center}.atelier form{width:100%}
  main.seul{grid-template-columns:1fr}
 }
@@ -71,22 +79,23 @@ footer{max-width:520px;margin:0 auto;padding:1.5rem;padding-bottom:calc(1.5rem +
       <canvas id="toile" role="img" aria-label="Pagne tissé portant le nombre 2027"></canvas>
       <div class="voile" id="voile" hidden>
         <p id="annonce"></p>
-        <button id="ouvrir" type="button">Déplier le pagne</button>
+        <button id="ouvrir" type="button">Ouvrir la carte</button>
       </div>
     </div>
+    <fieldset class="modeles" id="modeles"><legend>Choisis un modèle</legend></fieldset>
     <section class="voeu" id="voeu">
       <h1 id="titre"></h1>
       <p id="message"></p>
       <p id="signature"></p>
       <p id="compte"></p>
-      <button id="tisser" type="button" hidden>Tisser le mien</button>
+      <button id="tisser" type="button" hidden>Créer la mienne</button>
     </section>
   </div>
   <section class="atelier" id="atelier">
     <form id="form">
       <div>
-        <h2>Tisse un pagne pour quelqu’un</h2>
-        <p>Le motif change avec les prénoms.</p>
+        <h2>Crée ta carte</h2>
+        <p>Pour le modèle Pagne, le motif change avec les prénoms.</p>
       </div>
       <div><label for="de">Ton prénom</label><input type="text" id="de" maxlength="30" autocomplete="given-name" required></div>
       <div><label for="a">Pour qui ?</label><input type="text" id="a" maxlength="30" autocomplete="off" placeholder="Laisse vide pour tout le monde"></div>
@@ -103,7 +112,7 @@ footer{max-width:520px;margin:0 auto;padding:1.5rem;padding-bottom:calc(1.5rem +
     </form>
   </section>
 </main>
-<footer>Tissé à Ouagadougou par KABORE Digital Studio</footer>
+<footer>Fait à Ouagadougou par KABORE Digital Studio<span id="credit"></span></footer>
 
 <script>
 /* ---- À personnaliser ---- */
@@ -115,6 +124,12 @@ const VOEUX = [
   ["Écrire le mien", null]
 ];
 const SIGNATURE = "KABORE Digital Studio";
+const MODELES = {
+  pagne: { nom: "Pagne" },
+  baobab: { nom: "Baobab", photo: "photo-1781429235745-8b08a0712d2d", auteur: "Rafael Peier", haut: 0, fond: "#0B0A0B", fil: "#F7A35C", grains: ["#FFD9A8", "#F7A35C", "#FFF1DC", "#E8743B"] },
+  etincelle: { nom: "Étincelle", photo: "photo-1508564733209-edec8a954e40", auteur: "Sapan Patel", haut: .015, fond: "#1A1A1A", fil: "#FFB36B", grains: ["#FFF6E6", "#FFC98A", "#FF9A4D", "#FFFFFF"] },
+  fleurs: { nom: "Fleurs", photo: "photo-1644180421414-6bdd9533f50d", auteur: "Filza H", haut: .13, fond: "#5F0E2B", fil: "#F6CBA4", grains: ["#D3134F", "#A30E46", "#E8396B", "#8C1040"], petales: true }
+};
 const MINUIT = new Date(2027, 0, 1).getTime();
 /* ------------------------- */
 
@@ -192,19 +207,88 @@ function peindre(d, s){
   return k;
 }
 
+/* ---- Modèles photo : le 2027 passe derrière le sujet ---- */
+const adresse = (m, w) => `https://images.unsplash.com/${m.photo}?auto=format&fit=max&w=${w}&q=72`;
+const photos = {};
+function charger(m){
+  return photos[m.photo] ||= new Promise((ok, non) => {
+    const i = new Image(), t = setTimeout(() => non(new Error("délai")), 20000);
+    i.crossOrigin = "anonymous"; i.onload = () => { clearTimeout(t); ok(i); }; i.onerror = () => { clearTimeout(t); non(new Error("photo")); };
+    i.src = adresse(m, 1080);
+  }).catch(e => { delete photos[m.photo]; throw e; });
+}
+const POLICES = { baobab: "400 200px Anton", etincelle: "italic 700 200px 'Bodoni Moda'", fleurs: "400 200px 'Young Serif'" };
+const doux = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+async function scenePhoto(cle, W, H){
+  const m = MODELES[cle];
+  const [img] = await Promise.all([charger(m), document.fonts.load(POLICES[cle], "2027").catch(() => {})]);
+  const toileDe = () => { const k = document.createElement("canvas"); k.width = W; k.height = H; return k; };
+  const base = toileDe(), b = base.getContext("2d", { willReadFrequently: true });
+  const h = img.width * H / W, y = Math.min(img.height - h, img.height * m.haut);
+  b.drawImage(img, 0, y, img.width, h, 0, 0, W, H);
+  let avant = null;
+  if (cle !== "etincelle") {      // découpe du premier plan
+    const px = b.getImageData(0, 0, W, H), d = px.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const R = d[i], V = d[i + 1], B = d[i + 2], l = .3 * R + .59 * V + .11 * B;
+      const mur = cle === "baobab" ? doux(45, 125, Math.max(R, V, B))
+        : doux(62, 34, R - V) * doux(-2, 8, R - V) * doux(48, 82, l);
+      d[i + 3] = 255 * (1 - mur);
+    }
+    avant = toileDe(); avant.getContext("2d").putImageData(px, 0, 0);
+  }
+  return { cle, W, H, base, avant };
+}
+function chiffres(c, texte, cle, x, y, w, h){
+  c.save(); c.font = POLICES[cle]; c.textAlign = "left"; c.textBaseline = "alphabetic";
+  const b = c.measureText(texte), l = b.actualBoundingBoxLeft + b.actualBoundingBoxRight, k = b.actualBoundingBoxAscent + b.actualBoundingBoxDescent;
+  c.translate(x, y); c.scale(w / l, h / k); c.fillText(texte, b.actualBoundingBoxLeft, b.actualBoundingBoxAscent); c.restore();
+}
+function peindrePhoto(c, v, p){
+  const { W, H } = v, e = 1 - Math.pow(1 - p, 3);
+  c.save();
+  if (v.cle === "baobab") {
+    c.drawImage(v.base, 0, 0); c.fillStyle = "#FFE4C4";
+    chiffres(c, "2027", v.cle, W * .07, H * (.29 + (1 - e) * .52), W * .86, H * .41);
+    c.drawImage(v.avant, 0, 0);
+  } else if (v.cle === "etincelle") {
+    c.fillStyle = MODELES.etincelle.fond; c.fillRect(0, 0, W, H);
+    c.globalAlpha = doux(.25, 1, p); c.fillStyle = "#C2481C";
+    chiffres(c, "20", v.cle, W * .1, H * .06, W * .8, H * .42); chiffres(c, "27", v.cle, W * .1, H * .53, W * .8, H * .42);
+    c.globalAlpha = doux(0, .5, p); c.globalCompositeOperation = "lighten"; c.drawImage(v.base, 0, 0);
+  } else {
+    c.drawImage(v.base, 0, 0); c.save(); c.beginPath(); c.rect(0, 0, W * e, H); c.clip();
+    c.globalCompositeOperation = "multiply"; c.fillStyle = "#A8173F";
+    chiffres(c, "2027", v.cle, W * .07, H * .13, W * .86, H * .27); c.restore();
+    c.drawImage(v.avant, 0, 0);
+  }
+  c.restore();
+}
+
 /* ---- Animation ---- */
 const toile = $("toile"), g = toile.getContext("2d");
-let S = 10, plan, tissu, debut = 0, tisse = false, eclate = true, ondes = [], brins = [], boucle = 0;
+let vue = null, jeton = 0, pret, S = 10, plan, tissu, debut = 0, tisse = false, eclate = true, ondes = [], brins = [], boucle = 0;
 const DUREE = 3200;
 
-function preparer(de, a){
-  plan = dessin(de, a);
-  S = Math.max(8, Math.round(toile.clientWidth * Math.min(devicePixelRatio || 1, 2) / COLS));
-  toile.width = COLS * S; toile.height = ROWS * S;
-  tissu = peindre(plan, S);
-  const st = document.documentElement.style;
-  st.setProperty("--fond", plan.fond); st.setProperty("--fil", plan.fil);
-  document.querySelector("meta[name=theme-color]").content = plan.fond;
+function teinter(fond, fil){
+  const st = document.documentElement.style; st.setProperty("--fond", fond); st.setProperty("--fil", fil);
+  document.querySelector("meta[name=theme-color]").content = fond;
+}
+async function preparer(jouer){
+  const j = ++jeton, m = MODELES[carte.t], s = Math.max(8, Math.round(toile.clientWidth * Math.min(devicePixelRatio || 1, 2) / COLS));
+  let v = null;
+  if (m.photo) {
+    teinter(m.fond, m.fil);
+    try { v = await scenePhoto(carte.t, COLS * s, ROWS * s); }
+    catch (e) { if (j === jeton) $("etat").textContent = "La photo n’a pas pu charger. Vérifie ta connexion, puis choisis à nouveau le modèle."; }
+    if (j !== jeton) return;
+  }
+  S = s; vue = v; toile.width = COLS * S; toile.height = ROWS * S; brins = []; ondes = [];
+  if (v) plan = { fond: m.fond, fil: m.fil, couleurs: m.grains };
+  else { plan = dessin(carte.de, carte.a); tissu = peindre(plan, S); teinter(plan.fond, plan.fil); }
+  $("credit").textContent = v ? `. Photo : ${m.auteur}, Unsplash` : "";
+  toile.setAttribute("aria-label", v ? `Photo « ${m.nom} » avec le nombre 2027` : "Pagne tissé portant le nombre 2027");
+  if (jouer) tisserToile(); else { tisse = eclate = true; lancer(); }
 }
 function lancer(){ if (!boucle) boucle = requestAnimationFrame(image); }
 function tisserToile(){ if (calme) { tisse = true; } else { tisse = false; eclate = false; debut = performance.now(); } lancer(); }
@@ -217,7 +301,10 @@ function image(t){
   boucle = 0;
   const W = toile.width, H = toile.height;
   g.fillStyle = plan.fond; g.fillRect(0, 0, W, H);
-  if (!tisse) {
+  if (vue) {
+    const p = tisse ? 1 : Math.max(0, Math.min(1, (t - debut) / 2400));
+    peindrePhoto(g, vue, p); if (p === 1) { tisse = true; if (!eclate) { eclate = true; gerbe(W * .5, H * .5, 40); } }
+  } else if (!tisse) {
     const p = Math.max(0, Math.min(1, (t - debut) / DUREE)) * ROWS, l = Math.floor(p), f = p - l;
     g.fillStyle = "rgba(255,255,255,.14)";
     for (let x = 0; x < COLS; x++) g.fillRect(x * S + S * .4, 0, Math.max(1, S * .12), H);
@@ -240,8 +327,12 @@ function image(t){
       g.drawImage(tissu, 0, y * S, W, S, dx, y * S, W, S);
     }
   }
-  for (const b of brins) { b.x += b.vx; b.y += b.vy; b.vy += S * .035; b.vx *= .97; b.r += b.w; b.vie -= .012;
-    g.save(); g.globalAlpha = Math.max(0, b.vie); g.translate(b.x, b.y); g.rotate(b.r); g.fillStyle = b.c; g.fillRect(-S * .9, -S * .16, S * 1.8, S * .32); g.restore(); }
+  for (const b of brins) { b.x += b.vx; b.y += b.vy; b.vy += S * (vue ? .016 : .035); b.vx *= .97; b.r += b.w; b.vie -= .012;
+    g.save(); g.globalAlpha = Math.max(0, b.vie); g.translate(b.x, b.y); g.rotate(b.r); g.fillStyle = b.c; 
+    if (vue && MODELES[vue.cle].petales) { g.beginPath(); g.ellipse(0, 0, S * .75, S * .42, 0, 0, 7); g.fill(); }
+    else if (vue) g.fillRect(-S * .6, -S * .06, S * 1.2, S * .12);
+    else g.fillRect(-S * .9, -S * .16, S * 1.8, S * .32);
+    g.restore(); }
   brins = brins.filter(b => b.vie > 0 && b.y < H + S * 3);
   if (!tisse || !eclate || ondes.length || brins.length) lancer();
 }
@@ -250,6 +341,7 @@ function toucher(e, fort){
   if (!tisse || calme) return;
   const t = performance.now(); if (!fort && t - dernier < 110) return; dernier = t;
   const b = toile.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+  if (vue) { gerbe(x / b.width * toile.width, y / b.height * toile.height, fort ? 18 : 3); lancer(); return; }
   ondes.push({ t, y: y / b.height * ROWS, s: x < b.width / 2 ? 1 : -1 }); if (ondes.length > 6) ondes.shift();
   if (fort) gerbe(x / b.width * toile.width, y / b.height * toile.height, 14);
   lancer();
@@ -260,8 +352,8 @@ toile.addEventListener("pointermove", e => toucher(e, false));
 /* ---- Carte ---- */
 const params = new URLSearchParams(location.hash.slice(1));
 const propre = (s, n) => (s || "").replace(/\s+/g, " ").trim().slice(0, n);
-const recu = { de: propre(params.get("de"), 30), a: propre(params.get("a"), 30), v: +params.get("v") || 0, m: propre(params.get("m"), 160) };
-let carte = { de: "", a: "", texte: VOEUX[0][1] };
+const recu = { de: propre(params.get("de"), 30), a: propre(params.get("a"), 30), v: +params.get("v") || 0, m: propre(params.get("m"), 160), t: Object.hasOwn(MODELES, params.get("t")) ? params.get("t") : "pagne" };
+let carte = { de: "", a: "", texte: VOEUX[0][1], t: recu.t };
 
 const titreDe = c => c.a ? `Bonne année, ${c.a} !` : "Bonne année 2027 !";
 function afficher(){
@@ -273,15 +365,22 @@ VOEUX.forEach(([nom], i) => {
   const l = document.createElement("label"), o = document.createElement("input"), s = document.createElement("span");
   o.type = "radio"; o.name = "v"; o.value = i; o.checked = !i; s.textContent = nom; l.append(o, s); $("choix").append(l);
 });
+for (const [cle, m] of Object.entries(MODELES)) {
+  const l = document.createElement("label"), o = document.createElement("input"); let v;
+  o.type = "radio"; o.name = "t"; o.value = cle; o.checked = cle === recu.t;
+  if (m.photo) { v = new Image(); v.alt = ""; v.loading = "lazy"; v.src = adresse(m, 240); } else v = peindre(dessin("", ""), 6);
+  v.className = "vignette"; l.append(o, v, m.nom); $("modeles").append(l);
+}
+$("modeles").addEventListener("change", e => { carte.t = e.target.value; $("etat").textContent = ""; pret = preparer(true); });
 const choix = () => +document.querySelector("input[name=v]:checked").value;
 let attente;
 function lire(){
   const v = choix(), libre = VOEUX[v][1] === null;
   $("libre").hidden = !libre;
-  const n = { de: propre($("de").value, 30), a: propre($("a").value, 30), texte: libre ? propre($("libre").value, 160) || "Écris ton message plus bas." : VOEUX[v][1] };
+  const n = { t: carte.t, de: propre($("de").value, 30), a: propre($("a").value, 30), texte: libre ? propre($("libre").value, 160) || "Écris ton message plus bas." : VOEUX[v][1] };
   const change = n.de !== carte.de || n.a !== carte.a;
   carte = n; afficher();
-  if (change) { clearTimeout(attente); attente = setTimeout(() => { preparer(carte.de, carte.a); tisse = true; eclate = true; ondes = [{ t: performance.now(), y: 23, s: 1 }]; lancer(); }, 200); }
+  if (change && carte.t === "pagne") { clearTimeout(attente); attente = setTimeout(async () => { await preparer(false); ondes = [{ t: performance.now(), y: 23, s: 1 }]; lancer(); }, 200); }
 }
 $("form").addEventListener("input", lire);
 function valide(){
@@ -292,19 +391,20 @@ function valide(){
 function lien(){
   const p = new URLSearchParams({ de: carte.de }); if (carte.a) p.set("a", carte.a);
   const v = choix(); VOEUX[v][1] === null ? p.set("m", carte.texte) : p.set("v", v);
+  if (carte.t !== "pagne") p.set("t", carte.t);
   return location.href.split("#")[0] + "#" + p.toString().replace(/\+/g, "%20");
 }
 $("form").addEventListener("submit", e => {
   e.preventDefault(); lire(); if (!valide()) return;
-  const t = `${carte.a ? carte.a + ", j’ai" : "J’ai"} tissé un pagne de vœux pour ${carte.a ? "toi" : "vous"}. Ouvre-le ici :\n${lien()}`.replace("Ouvre-le", carte.a ? "Ouvre-le" : "Ouvrez-le");
+  const t = `${carte.a ? carte.a + ", j’ai" : "J’ai"} une carte de vœux pour ${carte.a ? "toi. Ouvre-la" : "vous. Ouvrez-la"} ici :\n${lien()}`;
   location.href = "https://wa.me/?text=" + encodeURIComponent(t);
 });
 
-function composer(){
+async function composer(){
   const k = document.createElement("canvas"); k.width = 1080; k.height = 1920;
-  const c = k.getContext("2d"), d = dessin(carte.de, carte.a), F = '"Bricolage Grotesque",system-ui,sans-serif';
+  const c = k.getContext("2d"), m = MODELES[carte.t], d = m.photo ? m : dessin(carte.de, carte.a), F = '"Bricolage Grotesque",system-ui,sans-serif';
   c.fillStyle = d.fond; c.fillRect(0, 0, 1080, 1920);
-  c.drawImage(peindre(d, 28), -6, 0);
+  if (m.photo) peindrePhoto(c, await scenePhoto(carte.t, 1080, 1316), 1); else c.drawImage(peindre(d, 28), -6, 0);
   const lignes = (t, max) => { const L = []; let l = "";
     for (let m of t.split(" ")) {
       while (c.measureText(m).width > max) { let i = m.length; while (c.measureText(m.slice(0, i)).width > max) i--; if (l) { L.push(l); l = ""; } L.push(m.slice(0, i)); m = m.slice(i); }
@@ -321,7 +421,9 @@ function composer(){
 $("image").addEventListener("click", async () => {
   lire(); if (!valide()) return;
   $("etat").textContent = "Préparation de l’image…";
-  const b = await new Promise(r => composer().toBlob(r, "image/jpeg", .92));
+  let b;
+  try { const k = await composer(); b = await new Promise(r => k.toBlob(r, "image/jpeg", .92)); }
+  catch (e) { $("etat").textContent = "L’image n’a pas pu être créée. Vérifie ta connexion et réessaie."; return; }
   const f = new File([b], "voeux-2027.jpg", { type: "image/jpeg" });
   try {
     if (navigator.canShare && navigator.canShare({ files: [f] }) && matchMedia("(pointer:coarse)").matches) { await navigator.share({ files: [f] }); $("etat").textContent = ""; return; }
@@ -342,30 +444,30 @@ function compter(){
     setTimeout(compter, r % 1000 + 20);
   } else {
     $("compte").textContent = avant ? "Il est minuit. 2027 est là !" : "";
-    if (avant && $("voile").hidden) tisserToile();
+    if (avant && $("voile").hidden) pret.then(tisserToile);
   }
 }
 
 /* ---- Départ ---- */
 function depart(){
   if (recu.de) {
-    carte = { de: recu.de, a: recu.a, texte: recu.m || (VOEUX[recu.v] && VOEUX[recu.v][1]) || VOEUX[0][1] };
-    $("annonce").textContent = recu.a ? `${recu.a}, ${recu.de} a tissé un pagne pour toi.` : `${recu.de} a tissé un pagne pour vous.`;
-    $("voile").hidden = false; $("voeu").hidden = true; $("atelier").hidden = true; $("tisser").hidden = false; $("page").classList.add("seul");
+    carte = { t: recu.t, de: recu.de, a: recu.a, texte: recu.m || (VOEUX[recu.v] && VOEUX[recu.v][1]) || VOEUX[0][1] };
+    $("annonce").textContent = recu.a ? `${recu.a}, ${recu.de} a une carte pour toi.` : `${recu.de} a une carte pour vous.`;
+    $("voile").hidden = false; $("voeu").hidden = true; $("atelier").hidden = $("modeles").hidden = true; $("tisser").hidden = false; $("page").classList.add("seul");
   }
-  afficher(); preparer(carte.de, carte.a);
-  if (!recu.de) tisserToile();
+  afficher(); pret = preparer(!recu.de);
   compter();
 }
-$("ouvrir").addEventListener("click", () => { $("voile").hidden = true; $("voeu").hidden = false; tisserToile(); });
+$("ouvrir").addEventListener("click", async () => {
+  $("ouvrir").textContent = "Un instant…"; await pret; $("voile").hidden = true; $("voeu").hidden = false; tisserToile(); });
 $("tisser").addEventListener("click", () => {
-  $("tisser").hidden = true; $("atelier").hidden = false; $("page").classList.remove("seul");
+  $("tisser").hidden = true; $("atelier").hidden = $("modeles").hidden = false; $("page").classList.remove("seul");
   $("a").value = recu.a ? recu.de : ""; $("de").value = recu.a; lire();
-  $("atelier").scrollIntoView({ behavior: calme ? "auto" : "smooth" });
+  $("modeles").scrollIntoView({ behavior: calme ? "auto" : "smooth" });
 });
 addEventListener("hashchange", () => location.reload());
 let largeur = innerWidth;
-addEventListener("resize", () => { if (innerWidth === largeur) return; largeur = innerWidth; preparer(carte.de, carte.a); lancer(); });
+addEventListener("resize", () => { if (innerWidth === largeur) return; largeur = innerWidth; pret = preparer(false); });
 depart();
 </script>
 </body>
